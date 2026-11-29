@@ -29,7 +29,8 @@ research code, cleaned up for publishing.
 
 | | |
 |---|---|
-| **[revit-mcp-agent](https://github.com/Pouria-khosravi/revit-mcp-agent)** | MCP server that lets Claude Code / Codex read and edit Revit models: undoable transactions, dry runs, guardrails. |
+| **[revit-agent](https://github.com/Pouria-khosravi/revit-agent)** | The tool itself: lets Codex, Claude Desktop and Claude Code open, inspect and edit Revit 2025–2027 models, with a Windows installer. |
+| **[revit-mcp-agent](https://github.com/Pouria-khosravi/revit-mcp-agent)** | Runnable demo of its architecture against a mock Revit: undoable transactions, dry runs, guardrails. |
 | **[bim-crossfilter-dashboard](https://github.com/Pouria-khosravi/bim-crossfilter-dashboard)** | Power BI-style report where filtering the data filters the 3D model. |
 | **[survey-photo-360](https://github.com/Pouria-khosravi/survey-photo-360)** | 360° photo surveys on floor plans, with careful auth and lossless EXIF stripping. Standard library only. |
 | **[family-visual-search](https://github.com/Pouria-khosravi/family-visual-search)** | Revit family catalogue with 3D previews and blended shape/metadata similarity. |
