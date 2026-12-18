@@ -1,41 +1,37 @@
-<img src="assets/banner.jpg" alt="Point cloud streaming, scan-to-BIM, tunnel lining twin and panorama walkthrough" width="100%">
+# Pouria Khosravi
 
-### Hi, I'm Pouria 👋
+I’m a civil engineer based in Milan, Italy. At **WeScan Solutions** I work on point cloud segmentation, image registration and object detection in survey data. I completed my MSc in Civil Engineering for Risk Mitigation at **Politecnico di Milano** in 2025.
 
-I build software for **3D reality capture**: the tools between a laser scan or a set of 360°
-photos and a building model. That means streaming point clouds too big to download into a
-browser, walking through panoramas, reconstructing walls and openings from scans, and connecting
-it all to Revit.
+[Website](https://pouria-khosravi.github.io/) · [CV (PDF)](https://pouria-khosravi.github.io/Pouria-Khosravi-CV.pdf) · [Hugging Face](https://huggingface.co/P-khosravi) · [LinkedIn](https://www.linkedin.com/in/pouria-khosravi/)
 
-Most projects below are clean rewrites of things I built in production: same architecture and
-decisions, synthetic data, and **one command to run each**. geo-object-detection is my original
-research code, cleaned up for publishing.
+## Computer vision for survey data
 
-🌐 **[pouria-khosravi.github.io](https://pouria-khosravi.github.io)**, the portfolio site (with a live point cloud)
+**[Manhole covers and drainage grates](https://github.com/Pouria-khosravi/geo-object-detection)**<br>
+I trained a YOLO26 model to locate covers and grates in orthophotos. The detection run reached 0.822 mAP50. My pipeline combines predictions from overlapping tiles and writes the masks to a GeoPackage in the survey coordinate system.
 
----
+[![YOLO26 predictions and confidence scores on four orthophoto tiles. Blue masks indicate covers and orange masks indicate grates.](assets/orthophotos.jpg)](https://huggingface.co/spaces/P-khosravi/geo-object-detection)
 
-#### 3D & reality capture
+[Interactive demo on Hugging Face](https://huggingface.co/spaces/P-khosravi/geo-object-detection) · [Model weights and evaluation](https://huggingface.co/P-khosravi/manhole-detection-yolo26) · [Orthophoto pipeline](https://github.com/Pouria-khosravi/geo-object-detection/tree/main/pipelines)
 
-| | |
-|---|---|
-| **[pointcloud-lod-streaming](https://github.com/Pouria-khosravi/pointcloud-lod-streaming)** | Octree LOD, one file read with HTTP range requests, a point budget, GPU-side de-quantisation and eye-dome lighting, plus a reference Revit point cloud engine. |
-| **[scan-to-bim](https://github.com/Pouria-khosravi/scan-to-bim)** | Scan → walls, doors and windows → IFC4. Two-face thickness, visibility-based openings, scored against ground truth (0.7 mm median wall error). |
-| **[panorama-walkthrough](https://github.com/Pouria-khosravi/panorama-walkthrough)** | Raw WebGL2 360° viewer with depth-marched parallax transitions, floor map, levels and deep links. |
-| **[tunnel-lining-twin](https://github.com/Pouria-khosravi/tunnel-lining-twin)** | 3D bore, panoramas and the unrolled lining map driven by one selection. |
-| **[geo-object-detection](https://github.com/Pouria-khosravi/geo-object-detection)** | Detections in panoramas ray-cast into point clouds; manholes on orthophotos with a YOLO model I trained. |
+**[Point clouds and panoramic images](https://github.com/Pouria-khosravi/geo-object-detection#what-it-does)**<br>
+I project image masks onto a registered point cloud to locate objects in 3D. A visibility check excludes points behind the object, and observations from several cameras help confirm each label.
 
-#### BIM, apps & AI tooling
+**[Visual search for Revit families](https://github.com/Pouria-khosravi/family-visual-search)**<br>
+I built a tool to find the Revit family that most closely matches a survey photograph. The [Hugging Face demo](https://huggingface.co/spaces/P-khosravi/revit-family-manager) compares a window photo with four views of each of 64 family types. You can adjust the weights for OpenCLIP, DINOv2 and catalog metadata, then inspect the matches in 3D.
 
-| | |
-|---|---|
-| **[revit-agent](https://github.com/Pouria-khosravi/revit-agent)** | The tool itself: lets Codex, Claude Desktop and Claude Code open, inspect and edit Revit 2025–2027 models, with a Windows installer. |
-| **[revit-mcp-agent](https://github.com/Pouria-khosravi/revit-mcp-agent)** | Runnable demo of its architecture against a mock Revit: undoable transactions, dry runs, guardrails. |
-| **[bim-crossfilter-dashboard](https://github.com/Pouria-khosravi/bim-crossfilter-dashboard)** | Power BI-style report where filtering the data filters the 3D model. |
-| **[survey-photo-360](https://github.com/Pouria-khosravi/survey-photo-360)** | 360° photo surveys on floor plans, with careful auth and lossless EXIF stripping. Standard library only. |
-| **[family-visual-search](https://github.com/Pouria-khosravi/family-visual-search)** | Revit family catalogue with 3D previews and blended shape/metadata similarity. |
-| **[Defect-detection](https://github.com/Pouria-khosravi/Defect-detection)** | My thesis: semi-automated bridge inspection with drones and deep learning. |
+## Selected software
 
----
+- [Scan-to-BIM](https://github.com/Pouria-khosravi/scan-to-bim) reconstructs walls, doors and windows from a simulated office scan and exports an IFC model.
+- [Tunnel inspection](https://github.com/Pouria-khosravi/tunnel-lining-twin) links survey panoramas with the 3D tunnel and an unrolled map of the lining.
+- [Point cloud streaming](https://github.com/Pouria-khosravi/pointcloud-lod-streaming) uses an octree to load visible parts of a scan in a browser or in Revit.
+- [Panorama walkthrough](https://github.com/Pouria-khosravi/panorama-walkthrough) displays registered 360° images with floor plans and depth-based transitions.
+- [Revit Agent](https://github.com/Pouria-khosravi/revit-agent) is an MCP server for inspecting and editing models through the Revit API.
 
-**Stack:** TypeScript · WebGL2/GLSL · three.js · React · Python (NumPy, SciPy, FastAPI) · Revit API / pyRevit · IFC · C# · Rust · computer vision (YOLO, SAM, DINO, CLIP) · MCP
+The public examples use simulated surveys or selected demo data. Other repositories cover [BIM data filtering](https://github.com/Pouria-khosravi/bim-crossfilter-dashboard), [360° photo surveys](https://github.com/Pouria-khosravi/survey-photo-360) and a [mock Revit environment](https://github.com/Pouria-khosravi/revit-mcp-agent).
+
+## Research
+
+**[Semi-Automated Bridge Inspection using Drones and Deep Learning](https://doi.org/10.2749/incheon.2026.0815)**<br>
+Tommaso Panigati, Zahra Jalali, **Pouria Khosravi**, Pier Francesco Giordano and Maria Pina Limongelli. *IABSE Congress Reports*, vol. 26, pp. 815–822, Incheon, 2026.
+
+[Unpublished master’s thesis](https://www.politesi.polimi.it/handle/10589/240866) with Zahra Jalali Varnamkhasti, Politecnico di Milano, July 2025.
