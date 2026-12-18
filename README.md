@@ -1,33 +1,32 @@
 # Pouria Khosravi
 
-I’m a civil engineer based in Milan, Italy. At **WeScan Solutions** I work on point cloud segmentation, image registration and object detection in survey data. I completed my MSc in Civil Engineering for Risk Mitigation at **Politecnico di Milano** in 2025.
+I’m a civil engineer based in Milan. I work on geospatial analysis, point cloud processing and Scan-to-BIM at **WeScan Solutions** in Bergamo. I earned my MSc in Civil Engineering for Risk Mitigation at **Politecnico di Milano** in 2025.
 
-[Website](https://pouria-khosravi.github.io/) · [CV (PDF)](https://pouria-khosravi.github.io/Pouria-Khosravi-CV.pdf) · [Hugging Face](https://huggingface.co/P-khosravi) · [LinkedIn](https://www.linkedin.com/in/pouria-khosravi/)
+[Website](https://pouria-khosravi.github.io/) · [CV (PDF)](https://pouria-khosravi.github.io/Pouria-Khosravi-CV.pdf) · [GitHub projects](https://github.com/Pouria-khosravi?tab=repositories) · [Hugging Face](https://huggingface.co/P-khosravi) · [LinkedIn](https://www.linkedin.com/in/pouria-khosravi/)
 
-## Computer vision for survey data
+## Point cloud processing and Scan-to-BIM
 
-**[Manhole covers and drainage grates](https://github.com/Pouria-khosravi/geo-object-detection)**<br>
-I trained a YOLO26 model to locate covers and grates in orthophotos. The detection run reached 0.822 mAP50. My pipeline combines predictions from overlapping tiles and writes the masks to a GeoPackage in the survey coordinate system.
+A gap in a laser scan could be a doorway or a wall hidden behind a cabinet. In my [Scan-to-BIM project](https://github.com/Pouria-khosravi/scan-to-bim), I use the scanner positions to check which parts of each wall were visible. The software reconstructs walls, doors and windows and writes an IFC model.
 
-[![YOLO26 predictions and confidence scores on four orthophoto tiles. Blue masks indicate covers and orange masks indicate grates.](assets/orthophotos.jpg)](https://huggingface.co/spaces/P-khosravi/geo-object-detection)
+[![A simulated office seen from the same viewpoint as a point cloud on the left and as reconstructed walls, doors and windows on the right.](assets/office-reconstruction.jpg)](https://github.com/Pouria-khosravi/scan-to-bim)
 
-[Interactive demo on Hugging Face](https://huggingface.co/spaces/P-khosravi/geo-object-detection) · [Model weights and evaluation](https://huggingface.co/P-khosravi/manhole-detection-yolo26) · [Orthophoto pipeline](https://github.com/Pouria-khosravi/geo-object-detection/tree/main/pipelines)
+*Simulated office, 9.7 million points from 10 stations. The reconstruction found all 9 walls and 18 of 20 openings. Cabinets obscured the two missing windows.*
 
-**[Point clouds and panoramic images](https://github.com/Pouria-khosravi/geo-object-detection#what-it-does)**<br>
-I project image masks onto a registered point cloud to locate objects in 3D. A visibility check excludes points behind the object, and observations from several cameras help confirm each label.
+I also work on semantic segmentation of indoor scans. For objects such as radiators, I [project masks from several panoramas onto the point cloud](https://github.com/Pouria-khosravi/geo-object-detection#what-it-does) and check visibility from each camera.
 
-**[Visual search for Revit families](https://github.com/Pouria-khosravi/family-visual-search)**<br>
-I built a tool to find the Revit family that most closely matches a survey photograph. The [Hugging Face demo](https://huggingface.co/spaces/P-khosravi/revit-family-manager) compares a window photo with four views of each of 64 family types. You can adjust the weights for OpenCLIP, DINOv2 and catalog metadata, then inspect the matches in 3D.
+## Geospatial analysis
 
-## Selected software
+**Mobile mapping and tunnels.** I register panoramic imagery to LiDAR scans, correct drift in the camera trajectory and fit cross-sections to tunnel surveys. My [tunnel viewer](https://github.com/Pouria-khosravi/tunnel-lining-twin) links each location on the 3D model to a panorama and an unrolled map of the lining.
 
-- [Scan-to-BIM](https://github.com/Pouria-khosravi/scan-to-bim) reconstructs walls, doors and windows from a simulated office scan and exports an IFC model.
-- [Tunnel inspection](https://github.com/Pouria-khosravi/tunnel-lining-twin) links survey panoramas with the 3D tunnel and an unrolled map of the lining.
+**Natural hazards.** At Orrido di Bellano, our group reconstructed a rock face from 110 photographs and compared joint orientations with field measurements and smartphone LiDAR. My GIS work at Politecnico di Milano included mapping avalanche hazard in Lombardy and validating geospatial data for post-earthquake building surveys.
+
+## Software and demos
+
 - [Point cloud streaming](https://github.com/Pouria-khosravi/pointcloud-lod-streaming) uses an octree to load visible parts of a scan in a browser or in Revit.
-- [Panorama walkthrough](https://github.com/Pouria-khosravi/panorama-walkthrough) displays registered 360° images with floor plans and depth-based transitions.
-- [Revit Agent](https://github.com/Pouria-khosravi/revit-agent) is an MCP server for inspecting and editing models through the Revit API.
-
-The public examples use simulated surveys or selected demo data. Other repositories cover [BIM data filtering](https://github.com/Pouria-khosravi/bim-crossfilter-dashboard), [360° photo surveys](https://github.com/Pouria-khosravi/survey-photo-360) and a [mock Revit environment](https://github.com/Pouria-khosravi/revit-mcp-agent).
+- [Panorama walkthrough](https://github.com/Pouria-khosravi/panorama-walkthrough) links registered 360° images to floor plans and uses depth to move between viewpoints.
+- [Revit Agent](https://github.com/Pouria-khosravi/revit-agent) provides access to the Revit API through an MCP server. The [mock environment](https://github.com/Pouria-khosravi/revit-mcp-agent) runs without Revit.
+- [Revit family search](https://huggingface.co/spaces/P-khosravi/revit-family-manager) compares a survey photograph with four rendered views of each of 64 family types. [Code example](https://github.com/Pouria-khosravi/family-visual-search)
+- [Orthophoto detection](https://huggingface.co/spaces/P-khosravi/geo-object-detection) maps manhole covers and drainage grates. [Model weights](https://huggingface.co/P-khosravi/manhole-detection-yolo26)
 
 ## Research
 
